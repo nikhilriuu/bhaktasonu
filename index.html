@@ -1,130 +1,963 @@
 
-<!-- YOUTUBE LIVE SECTION -->
-<section id="youtube-live">
-  <h2>Bhakta Sonu on YouTube</h2>
-  <p>Latest videos and live channel statistics</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <div class="youtube-stats">
-    <div>
-      <h3 id="yt-subs">Loading...</h3>
-      <p>Subscribers</p>
-    </div>
-    <div>
-      <h3 id="yt-views">Loading...</h3>
-      <p>Total Views</p>
-    </div>
-    <div>
-      <h3 id="yt-videos">Loading...</h3>
-      <p>Total Videos</p>
-    </div>
-  </div>
+  <title>Bhakta Sonu | Sonu Saini - Official Website</title>
+  <meta name="description" content="Welcome to Bhakta Sonu, the official website of Sonu Saini. Watch YouTube videos, tech tutorials, WhatsApp tips, Facebook tips and honest reviews.">
+  <meta name="keywords" content="Bhakta Sonu, Sonu Saini, Bhakta Sonu YouTube, Muzaffarpur, Tech Tutorials, WhatsApp Tips">
+  <meta name="author" content="Sonu Saini">
+  <link rel="canonical" href="https://bhaktasonu.in/">
 
-  <h3>Latest Videos</h3>
-  <div id="youtube-videos">Loading videos...</div>
+  <meta property="og:title" content="Bhakta Sonu | Official Website">
+  <meta property="og:description" content="Real tips. Real talk. Real Sonu.">
+  <meta property="og:url" content="https://bhaktasonu.in/">
+  <meta property="og:type" content="website">
 
-  <a href="https://youtube.com/@bhaktasonu19"
-     target="_blank" rel="noopener">
-    Visit YouTube Channel
-  </a>
-</section>
+  <meta name="theme-color" content="#10100f">
 
-<style>
-#youtube-live {
-  padding: 50px 20px;
-  text-align: center;
-}
-.youtube-stats {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  flex-wrap: wrap;
-  margin: 25px 0;
-}
-.youtube-stats div {
-  padding: 20px;
-  border-radius: 14px;
-  background: #222;
-  color: white;
-  min-width: 130px;
-}
-#youtube-videos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  margin: 25px auto;
-  max-width: 1100px;
-}
-#youtube-videos iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-  border-radius: 12px;
-}
-</style>
-
-<script>
-const YOUTUBE_API_KEY = "YOUR_API_KEY";
-const CHANNEL_ID = "UC8dh8w356w8NkPCBTt6O69A";
-
-async function loadYouTube() {
-  const base = "https://www.googleapis.com/youtube/v3";
-
-  try {
-    const channelURL =
-      `${base}/channels?part=statistics,contentDetails&id=${CHANNEL_ID}&key=${YOUTUBE_API_KEY}`;
-
-    const response = await fetch(channelURL);
-    const result = await response.json();
-
-    if (!response.ok || !result.items?.length) {
-      throw new Error(result.error?.message || "Channel data unavailable");
+  <style>
+    :root {
+      --bg: #10100f;
+      --panel: #191917;
+      --cream: #f5f0e6;
+      --muted: #aaa69d;
+      --lime: #d5f36a;
+      --orange: #ff8659;
+      --line: rgba(255,255,255,.12);
     }
 
-    const channel = result.items[0];
-    const stats = channel.statistics;
-
-    document.getElementById("yt-subs").textContent =
-      Number(stats.subscriberCount || 0).toLocaleString("en-IN");
-
-    document.getElementById("yt-views").textContent =
-      Number(stats.viewCount || 0).toLocaleString("en-IN");
-
-    document.getElementById("yt-videos").textContent =
-      Number(stats.videoCount || 0).toLocaleString("en-IN");
-
-    const uploads = channel.contentDetails.relatedPlaylists.uploads;
-
-    const videoURL =
-      `${base}/playlistItems?part=snippet&playlistId=${uploads}&maxResults=6&key=${YOUTUBE_API_KEY}`;
-
-    const videoResponse = await fetch(videoURL);
-    const videoResult = await videoResponse.json();
-
-    if (!videoResponse.ok) {
-      throw new Error(videoResult.error?.message || "Videos unavailable");
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    document.getElementById("youtube-videos").innerHTML =
-      videoResult.items.map(item => {
-        const id = item.snippet.resourceId.videoId;
-        return `
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, var(--lime), var(--orange));
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(16,16,15,.94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--lime);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--lime);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: white;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 105px 0 85px;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(213,243,106,.09), transparent 35%),
+        radial-gradient(ellipse at 10% 80%, rgba(255,134,89,.08), transparent 35%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: .98;
+      letter-spacing: -5px;
+      max-width: 750px;
+    }
+
+    .hero h1 span {
+      color: var(--lime);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 550px;
+      margin: 25px 0 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 21px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: #111;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line);
+      color: var(--cream);
+    }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      min-height: 330px;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card:before {
+      content: "BS";
+      position: absolute;
+      right: -12px;
+      top: -40px;
+      font-size: 210px;
+      font-weight: 900;
+      color: rgba(213,243,106,.09);
+      line-height: 1;
+    }
+
+    .hero-card .big {
+      font-size: 58px;
+      font-weight: 900;
+      color: var(--lime);
+      line-height: 1;
+      position: relative;
+    }
+
+    .hero-card p {
+      font-size: 14px;
+      margin: 12px 0 0;
+      position: relative;
+    }
+
+    section {
+      padding: 85px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      letter-spacing: -2px;
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 430px;
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .about-card, .info-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 30px;
+    }
+
+    .about-card h3 {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .about-card p, .info-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 8px 13px;
+      color: var(--lime);
+      font-size: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .stat {
+      padding: 23px 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      color: var(--lime);
+      font-size: clamp(22px,4vw,34px);
+      overflow-wrap: anywhere;
+    }
+
+    .stat p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .video-card iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 0;
+    }
+
+    .video-card h3 {
+      font-size: 14px;
+      padding: 15px;
+      line-height: 1.5;
+    }
+
+    .video-card a {
+      color: var(--lime);
+      font-size: 12px;
+      display: inline-block;
+      padding: 0 15px 16px;
+    }
+
+    .empty-message {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 20px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      grid-column: 1/-1;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+    }
+
+    .category {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 25px 18px;
+      border-radius: 15px;
+      transition: .2s;
+    }
+
+    .category:hover {
+      border-color: var(--lime);
+      transform: translateY(-4px);
+    }
+
+    .category .emoji {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .category h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .category p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .collab {
+      background: var(--lime);
+      color: #111;
+      border-radius: 22px;
+      padding: 45px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .collab h2 {
+      font-size: clamp(30px,5vw,46px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .collab p {
+      margin-top: 12px;
+      max-width: 520px;
+      font-size: 14px;
+      opacity: .75;
+    }
+
+    .collab .btn {
+      background: #111;
+      color: white;
+      white-space: nowrap;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .social {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 22px;
+      border-radius: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: .2s;
+    }
+
+    .social:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .social strong {
+      font-size: 15px;
+    }
+
+    .social span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .contact-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 35px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media(max-width:800px) {
+      .hero-grid, .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -3px;
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #151513;
+        padding: 22px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .collab {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 30px;
+      }
+    }
+
+    @media(max-width:520px) {
+      section {
+        padding: 65px 0;
+      }
+
+      .video-grid, .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        gap: 8px;
+      }
+
+      .stat {
+        padding: 16px 5px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero-card {
+        min-height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home">BHAKTA <span>SONU.</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#categories">Content</a>
+        <a href="#collab">Collaborate</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Welcome to the official website</span>
+          <h1>Real tips.<br>Real talk.<br><span>Real Sonu.</span></h1>
+          <p>
+            Technology, useful tutorials, social media tips and honest reviews.
+            Welcome to the world of Bhakta Sonu.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="https://youtube.com/@bhaktasonu19" target="_blank" rel="noopener">
+              ▶ Subscribe on YouTube
+            </a>
+            <a class="btn btn-secondary" href="#about">Explore Website ↓</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <span class="eyebrow">Creator • Digital Content</span>
+          <div class="big">BS.</div>
+          <p>Sonu Saini<br>Muzaffarpur, Bihar, India</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <iframe
-              src="https://www.youtube.com/embed/${id}"
-              title="${item.snippet.title.replace(/"/g, "&quot;")}"
-              loading="lazy"
-              allowfullscreen>
-            </iframe>
-            <p>${item.snippet.title}</p>
-          </div>`;
-      }).join("");
+            <span class="eyebrow">Who we are</span>
+            <h2>About Bhakta Sonu</h2>
+          </div>
+          <p>A creator platform built around useful information, technology and digital learning.</p>
+        </div>
 
-  } catch (error) {
-    console.error("YouTube API Error:", error);
-    document.getElementById("youtube-videos").textContent =
-      "YouTube data load nahi hua. API key aur settings check karein.";
-  }
-}
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>Hey, I'm Sonu Saini.</h3>
+            <p>
+              Bhakta Sonu is my digital space where I share helpful videos,
+              technology tutorials, WhatsApp and Facebook tips, updates,
+              unboxing and honest reviews.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Tech Tutorials</span>
+              <span class="tag">WhatsApp Tips</span>
+              <span class="tag">Facebook Tips</span>
+              <span class="tag">Honest Reviews</span>
+            </div>
+          </div>
 
-loadYouTube();
-</script>
+          <div class="about-card">
+            <h3>Our goal</h3>
+            <p>
+              To make technology easier to understand and help people discover
+              useful digital tools through simple and practical content.
+            </p>
+            <br>
+            <p><strong>Based in:</strong> Muzaffarpur, Bihar, India</p>
+            <p><strong>Creator:</strong> Sonu Saini</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="youtube">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">YouTube channel</span>
+            <h2>Watch. Learn. Explore.</h2>
+          </div>
+          <a class="btn btn-primary" href="https://youtube.com/@bhaktasonu19" target="_blank" rel="noopener">
+            Visit Channel ↗
+          </a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <h3 id="ytSubs">Loading...</h3>
+            <p>Subscribers</p>
+          </div>
+          <div class="stat">
+            <h3 id="ytViews">Loading...</h3>
+            <p>Total Views</p>
+          </div>
+          <div class="stat">
+            <h3 id="ytVideos">Loading...</h3>
+            <p>Total Videos</p>
+          </div>
+        </div>
+
+        <p class="status" id="ytStatus" aria-live="polite">
+          Connecting to YouTube...
+        </p>
+
+        <div class="section-head" style="margin-top:45px">
+          <div>
+            <span class="eyebrow">Fresh uploads</span>
+            <h2>Latest Videos</h2>
+          </div>
+        </div>
+
+        <div class="video-grid" id="youtubeVideos">
+          <div class="empty-message">Loading latest videos...</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">What you will find</span>
+            <h2>Explore Content</h2>
+          </div>
+          <p>Simple, practical and useful content for everyday digital life.</p>
+        </div>
+
+        <div class="category-grid">
+          <div class="category">
+            <div class="emoji">📱</div>
+            <h3>Tech Tutorials</h3>
+            <p>Useful technology guides and how-to videos.</p>
+          </div>
+          <div class="category">
+            <div class="emoji">💬</div>
+            <h3>WhatsApp Tips</h3>
+            <p>Features, settings and helpful updates.</p>
+          </div>
+          <div class="category">
+            <div class="emoji">🌐</div>
+            <h3>Social Media</h3>
+            <p>Facebook, Instagram and digital tips.</p>
+          </div>
+          <div class="category">
+            <div class="emoji">📦</div>
+            <h3>Unboxing & Reviews</h3>
+            <p>Products, experiences and honest reviews.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collab">
+      <div class="container">
+        <div class="collab">
+          <div>
+            <span class="eyebrow" style="color:#303c0c">Work together</span>
+            <h2>Let's create<br>something great.</h2>
+            <p>
+              For brand collaborations, product reviews, promotions
+              and business enquiries, get in touch.
+            </p>
+          </div>
+          <a class="btn" href="mailto:bhaktasonu19@gmail.com?subject=Collaboration%20Enquiry">
+            Business Enquiry ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="social">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Stay connected</span>
+            <h2>Find me online.</h2>
+          </div>
+          <p>Follow Bhakta Sonu on social media for videos, updates and more.</p>
+        </div>
+
+        <div class="social-grid">
+          <a class="social" href="https://youtube.com/@bhaktasonu19" target="_blank" rel="noopener">
+            <strong>YouTube</strong><span>Watch videos ↗</span>
+          </a>
+          <a class="social" href="https://www.instagram.com/sonusaini2504/" target="_blank" rel="noopener">
+            <strong>Instagram</strong><span>Follow ↗</span>
+          </a>
+          <a class="social" href="https://www.facebook.com/sonu.saini.36576" target="_blank" rel="noopener">
+            <strong>Facebook</strong><span>Connect ↗</span>
+          </a>
+          <a class="social" href="https://x.com/bhaktasonu19" target="_blank" rel="noopener">
+            <strong>X / Twitter</strong><span>Follow ↗</span>
+          </a>
+          <a class="social" href="https://t.me/bhaktasonu" target="_blank" rel="noopener">
+            <strong>Telegram</strong><span>Join ↗</span>
+          </a>
+          <a class="social" href="mailto:bhaktasonu19@gmail.com">
+            <strong>Email</strong><span>Contact ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <span class="eyebrow">Get in touch</span>
+          <h2>Have a question?</h2>
+          <p>For feedback, suggestions, collaborations or business enquiries.</p>
+          <a class="btn btn-primary" href="mailto:bhaktasonu19@gmail.com">
+            Send an Email ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Bhakta Sonu. All rights reserved.</div>
+      <div>Made with care by Sonu Saini • Muzaffarpur, Bihar</div>
+    </div>
+  </footer>
+
+  <script>
+    // MOBILE MENU
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // YOUTUBE API SETTINGS
+    const YOUTUBE_API_KEY = "AIzaSyB8j_BrCUJ4-eZUeDNgTp2eAfNCHxyB0U8";
+    const CHANNEL_ID = "UC8dh8w356w8NkPCBTt6O69A";
+
+    const API_BASE = "https://www.googleapis.com/youtube/v3";
+
+    function formatNumber(value) {
+      return Number(value || 0).toLocaleString("en-IN");
+    }
+
+    async function apiRequest(url) {
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error?.message || `YouTube API error: ${response.status}`
+        );
+      }
+
+      return data;
+    }
+
+    async function loadYouTube() {
+      const status = document.getElementById("ytStatus");
+      const videosBox = document.getElementById("youtubeVideos");
+
+      if (
+        !YOUTUBE_API_KEY ||
+        YOUTUBE_API_KEY === "PASTE_YOUR_API_KEY_HERE"
+      ) {
+        status.textContent = "YouTube API key add karna baaki hai.";
+        videosBox.innerHTML =
+          '<div class="empty-message">API key add karne ke baad latest videos yahan dikhenge.</div>';
+        return;
+      }
+
+      try {
+        status.textContent = "Loading channel information...";
+
+        const channelURL = new URL(API_BASE + "/channels");
+        channelURL.search = new URLSearchParams({
+          part: "statistics,contentDetails",
+          id: CHANNEL_ID,
+          key: YOUTUBE_API_KEY
+        });
+
+        const channelData = await apiRequest(channelURL);
+
+        if (!channelData.items || !channelData.items.length) {
+          throw new Error("Channel ID se koi channel nahi mila.");
+        }
+
+        const channel = channelData.items[0];
+        const stats = channel.statistics;
+
+        document.getElementById("ytSubs").textContent =
+          stats.hiddenSubscriberCount
+            ? "Hidden"
+            : formatNumber(stats.subscriberCount);
+
+        document.getElementById("ytViews").textContent =
+          formatNumber(stats.viewCount);
+
+        document.getElementById("ytVideos").textContent =
+          formatNumber(stats.videoCount);
+
+        status.textContent = "YouTube channel connected successfully.";
+
+        const uploadsPlaylist =
+          channel.contentDetails.relatedPlaylists.uploads;
+
+        const videosURL = new URL(API_BASE + "/playlistItems");
+        videosURL.search = new URLSearchParams({
+          part: "snippet",
+          playlistId: uploadsPlaylist,
+          maxResults: "6",
+          key: YOUTUBE_API_KEY
+        });
+
+        const videosData = await apiRequest(videosURL);
+
+        if (!videosData.items || !videosData.items.length) {
+          videosBox.innerHTML =
+            '<div class="empty-message">No public videos found.</div>';
+          return;
+        }
+
+        videosBox.innerHTML = videosData.items.map(item => {
+          const videoId = item.snippet.resourceId.videoId;
+          const title = item.snippet.title;
+          const safeTitle = title.replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+          })[char]);
+
+          return `
+            <article class="video-card">
+              <iframe
+                src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}"
+                title="${safeTitle}"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+              <h3>${safeTitle}</h3>
+              <a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}"
+                 target="_blank" rel="noopener">
+                Watch on YouTube ↗
+              </a>
+            </article>
+          `;
+        }).join("");
+
+      } catch (error) {
+        console.error("YouTube API Error:", error);
+
+        status.textContent = "YouTube connection error: " + error.message;
+
+        videosBox.innerHTML =
+          '<div class="empty-message">YouTube data load nahi hua. API key, restrictions aur API enable settings check karein. Website ke baaki sections normal kaam karenge.</div>';
+      }
+    }
+
+    loadYouTube();
+  </script>
+</body>
+</html>
